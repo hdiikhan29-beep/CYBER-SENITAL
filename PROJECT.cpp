@@ -9,7 +9,7 @@ void clearInputBuffer() {
 }
 
 void clearScreen() {
-    // ANSI escape code: screen clear kar ke cursor ko upar (top-left) le jata hai
+    
     cout << "\033[2J\033[1;1H";
     cout.flush();
 }
@@ -27,7 +27,6 @@ void simulateProcessing(string message, int steps = 4, int delayMs = 450) {
     cout << message << endl;
 }
 
-// 1. REPORT MANAGER (Data Privacy: User vs Admin Visibility)
 class ReportManager {
 private:
     string reportOwners[100];
@@ -81,7 +80,6 @@ public:
     }
 };
 
-// 2. USER MANAGER (RBAC, First-Time Password Setup & Block)
 class UserManager {
 private:
     string usernames[20] = {"admin", "ali", "sara"};
@@ -334,7 +332,7 @@ public:
     }
 };
 
-// 4. ABSTRACT SCANNER & DERIVED MODULES
+
 class Scanner {
 public:
     virtual void scan(ReportManager &report, string currentUser) = 0;
@@ -521,7 +519,6 @@ public:
     }
 };
 
-// 5. MAIN CONTROLLER
 int main() {
     UserManager userManager;
     PasswordChecker password;
