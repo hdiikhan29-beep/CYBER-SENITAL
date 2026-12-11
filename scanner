@@ -1,0 +1,185 @@
+class Scanner {
+public:
+    virtual void scan(ReportManager &report, string currentUser) = 0;
+    virtual ~Scanner() {}
+};
+
+class URLScanner : public Scanner {
+public:
+    void scan(ReportManager &report, string currentUser) override {
+        string url;
+        bool suspicious = false;
+
+        cout << "Enter URL: ";
+        if (!(cin >> url)) {
+            clearInputBuffer();
+            cout << "[ERROR] Invalid URL input!\n";
+            return;
+        }
+
+        simulateProcessing("Checking SSL certificates and phishing signatures", 5, 450);
+
+        string temp = url;
+        for (size_t i = 0; i < temp.length(); i++) {
+            if (temp[i] >= 'A' && temp[i] <= 'Z')
+                temp[i] = static_cast<char>(temp[i] + 32);
+        }
+
+        if (temp.find("http://") == 0 ||
+            temp.find("@") != string::npos ||
+            temp.find("verify-account") != string::npos ||
+            temp.find("free-prize") != string::npos ||
+            temp.find("login-secure") != string::npos) {
+            suspicious = true;
+        }
+
+        if (suspicious) {
+            cout << "[ALERT] Suspicious URL detected!\n";
+            report.addReport(currentUser, "URL flagged: " + url);
+        } else {
+            cout << "[SAFE] No suspicious pattern detected.\n";
+            report.addReport(currentUser, "URL check completed: " + url);
+        }
+    }
+};
+
+class FileScanner : public Scanner {
+public:
+    void scan(ReportManager &report, string currentUser) override {
+        string filename;
+        cout << "Enter filename: ";
+        if (!(cin >> filename)) {
+            clearInputBuffer();
+            cout << "[ERROR] Invalid filename input!\n";
+            return;
+        }
+
+        simulateProcessing("Scanning file headers and extension signatures", 5, 450);
+
+        ifstream file(filename);
+        if (!file) {
+            cout << "[ERROR] File not found!\n";
+            report.addReport(currentUser, "File not found: " + filename);
+            return;
+        }
+        file.close();
+
+        size_t pos = filename.find_last_of(".");
+        string ext = (pos != string::npos) ? filename.substr(pos + 1) : "";
+
+        for (size_t i = 0; i < ext.length(); i++) {
+            if (ext[i] >= 'A' && ext[i] <= 'Z')
+                ext[i] = static_cast<char>(ext[i] + 32);
+        }
+
+        string risky[] = {"exe", "bat", "cmd", "scr", "vbs", "js"};
+        bool found = false;
+        for (int i = 0; i < 6; i++) {
+            if (ext == risky[i]) found = true;
+        }
+
+        if (found) {
+            cout << "[WARNING] Potentially risky file type!\n";
+            report.addReport(currentUser, "Risky extension: " + filename);
+        } else {
+            cout << "[SAFE] No risky extension detected.\n";
+            report.addReport(currentUser, "File extension check: " + filename);
+        }
+    }
+};
+
+class AIThreatDetector : public Scanner {
+private:
+    string blockedIPs[50];
+    int blockedCount = 0;
+
+    bool isIPBlocked(string ip) {
+        for (int i = 0; i < blockedCount; i++) {
+            if (blockedIPs[i] == ip) return true;
+        }
+        return false;
+    }
+
+    int calculateAIRiskScore(int port, string payload) {
+        int score = 10;
+        for (size_t i = 0; i < payload.length(); i++) {
+            if (payload[i] >= 'A' && payload[i] <= 'Z')
+                payload[i] = static_cast<char>(payload[i] + 32);
+        }
+
+        if (port == 21 || port == 22 || port == 23 || port == 445 || port == 3389)
+            score += 35;
+        if (payload.find("select") != string::npos || payload.find("drop") != string::npos || payload.find("'or'1'='1") != string::npos)
+            score += 55;
+        if (payload.find("brute") != string::npos || payload.find("admin") != string::npos || payload.find("flood") != string::npos)
+            score += 50;
+        if (payload.find("<script>") != string::npos || payload.find("malware") != string::npos)
+            score += 50;
+
+        return (score > 100) ? 100 : score;
+    }
+
+public:
+    void scan(ReportManager &report, string currentUser) override {
+        string ip, payload;
+        int port;
+
+        cout << "\n--- AI REAL-TIME NETWORK THREAT ENGINE ---\n";
+        cout << "Enter Source IP: ";
+        if (!(cin >> ip)) {
+            clearInputBuffer();
+            cout << "[ERROR] Invalid IP input!\n";
+            return;
+        }
+
+        simulateProcessing("Querying firewall blacklist", 3, 350);
+
+        if (isIPBlocked(ip)) {
+            cout << "[FIREWALL BLOCKED] Traffic dropped! IP " << ip << " is blacklisted.\n";
+            report.addReport(currentUser, "AI Firewall dropped blocked IP: " + ip);
+            return;
+        }
+
+        cout << "Enter Target Port: ";
+        if (!(cin >> port)) {
+            clearInputBuffer();
+            cout << "[ERROR] Invalid port number!\n";
+            return;
+        }
+
+        cout << "Enter Packet Payload: ";
+        if (!(cin >> payload)) {
+            clearInputBuffer();
+            cout << "[ERROR] Invalid payload input!\n";
+            return;
+        }
+
+        simulateProcessing("Running AI neural threat heuristics", 6, 450);
+
+        int riskScore = calculateAIRiskScore(port, payload);
+        cout << "[AI ANALYSIS] Threat Probability: " << riskScore << "%\n";
+
+        if (riskScore >= 70) {
+            cout << "[ALERT] High-Confidence Attack! IP " << ip << " BLOCKED!\n";
+            if (blockedCount < 50) blockedIPs[blockedCount++] = ip;
+            report.addReport(currentUser, "AI Blocked IP: " + ip + " (Risk: " + to_string(riskScore) + "%)");
+        } else if (riskScore >= 40) {
+            cout << "[WARNING] Suspicious activity flagged.\n";
+            report.addReport(currentUser, "AI Suspicious IP: " + ip + " (Risk: " + to_string(riskScore) + "%)");
+        } else {
+            cout << "[SAFE] Normal traffic allowed.\n";
+            report.addReport(currentUser, "AI Safe IP: " + ip + " (Risk: " + to_string(riskScore) + "%)");
+        }
+    }
+
+    void showBlockedIPs() {
+        cout << "\n--- AI FIREWALL BLOCKED IPs ---\n";
+        if (blockedCount == 0) {
+            cout << "No IPs currently blocked.\n";
+            return;
+        }
+        for (int i = 0; i < blockedCount; i++) {
+            cout << i + 1 << ". " << blockedIPs[i] << endl;
+        }
+    }
+};
