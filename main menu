@@ -1,0 +1,104 @@
+int main() {
+    UserManager userManager;
+    PasswordChecker password;
+    URLScanner urlScanner;
+    FileScanner fileScanner;
+    AIThreatDetector aiDetector;
+    ReportManager report;
+
+    clearScreen();
+    simulateProcessing("Initializing Cyber Sentinel AI Core", 4, 400);
+
+    int appChoice;
+    while (true) {
+        cout << "\n====================================\n";
+        cout << "      CYBER SENTINEL SYSTEM         \n";
+        cout << "====================================\n";
+        cout << "1. Login\n";
+        cout << "0. Exit Program\n";
+        cout << "Choice: ";
+        if (!(cin >> appChoice)) {
+            clearInputBuffer();
+            cout << "[ERROR] Please enter a valid number!\n";
+            continue;
+        }
+
+        if (appChoice == 0) break;
+        if (appChoice != 1) {
+            cout << "[ERROR] Invalid choice!\n";
+            continue;
+        }
+
+        string currentUser;
+        bool isAdmin = false;
+
+        if (!userManager.login(currentUser, isAdmin)) {
+            continue;
+        }
+
+        clearScreen();
+        int choice = -1;
+        do {
+            cout << "===== DASHBOARD [" << currentUser << (isAdmin ? " | ADMIN" : " | USER") << "] =====\n";
+            cout << "1. Password Checker\n";
+            cout << "2. Phishing URL Detector\n";
+            cout << "3. File Security Scanner\n";
+            cout << "4. AI Network Threat Detector\n";
+            cout << "5. View Blocked IPs\n";
+            cout << "6. View Reports " << (isAdmin ? "(All Users + Admin)" : "(My Reports Only)") << "\n";
+            cout << "7. Save Reports to File\n";
+            if (isAdmin) {
+                cout << "8. [ADMIN] View Blocked Users\n";
+                cout << "9. [ADMIN] Unblock a User\n";
+                cout << "10. [ADMIN] Register New User (Username Only)\n";
+            }
+            cout << "0. Logout\n";
+
+            cout << "Enter choice: ";
+            if (!(cin >> choice)) {
+                clearInputBuffer();
+                cout << "[ERROR] Please enter a valid number!\n";
+                choice = -1;
+                pauseAndClear();
+                continue;
+            }
+
+            clearScreen();
+            switch (choice) {
+                case 1: password.run(report, currentUser); break;
+                case 2: urlScanner.scan(report, currentUser); break;
+                case 3: fileScanner.scan(report, currentUser); break;
+                case 4: aiDetector.scan(report, currentUser); break;
+                case 5: aiDetector.showBlockedIPs(); break;
+                case 6: report.showReports(currentUser, isAdmin); break;
+                case 7: report.saveReports(currentUser, isAdmin); break;
+                case 8:
+                    if (isAdmin) userManager.viewBlockedUsers();
+                    else cout << "Invalid choice!\n";
+                    break;
+                case 9:
+                    if (isAdmin) userManager.unblockUser();
+                    else cout << "Invalid choice!\n";
+                    break;
+                case 10:
+                    if (isAdmin) userManager.registerUser();
+                    else cout << "Invalid choice!\n";
+                    break;
+                case 0:
+                    simulateProcessing("Logging out securely", 3, 350);
+                    break;
+                default:
+                    cout << "Invalid choice!\n";
+            }
+
+            if (choice != 0) {
+                pauseAndClear();
+            }
+        } while (choice != 0);
+
+        clearScreen();
+    }
+
+    simulateProcessing("Shutting down Cyber Sentinel", 3, 400);
+    return 0;
+}
