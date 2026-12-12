@@ -1,0 +1,233 @@
+CYBER SENTINEL
+
+A C++ Based Cybersecurity Monitoring & Threat Detection System
+
+CYBER SENTINEL is a C++ command-line cybersecurity project designed to demonstrate basic security monitoring, password evaluation, phishing detection, file scanning, and network threat analysis.
+
+It provides admin and user access, security reports, account management, and automated blocking features.
+
+
+
+Features
+
+1.  User Authentication
+
+- Admin and user login.
+- Username and password verification.
+- Three failed login attempts for regular users.
+- Automatic account blocking.
+- Admin can register users and unblock accounts.
+
+2.  Password Strength Checker
+
+Evaluates passwords using length, uppercase, lowercase, numbers, and special characters.
+
+Classifies passwords as Strong, Medium, or Weak.
+
+3.  Phishing URL Detector
+
+- Checks insecure HTTP URLs.
+- Detects suspicious characters and keywords.
+- Identifies suspicious verification and prize-related patterns.
+- Classifies URLs as SAFE or SUSPICIOUS.
+
+4.  File Security Scanner
+
+- Checks file existence.
+- Identifies risky file extensions.
+- Generates security warnings.
+
+Flagged extensions include ".exe", ".bat", ".cmd", ".scr", ".vbs", and ".js".
+
+5. Network Threat Detector
+
+Uses rule-based heuristic scoring to analyze:
+
+- Source IP addresses.
+- Target ports.
+- Suspicious packet payloads.
+- SQL injection and brute-force patterns.
+- Suspicious administrative and malware-related activity.
+
+Risk Score| Classification
+0–39%| SAFE
+40–69%| SUSPICIOUS
+70–100%| HIGH RISK
+
+High-risk IP addresses are added to an in-memory blocked list.
+
+Note: This module uses predefined rules, not actual AI/ML or live network monitoring.
+
+6.  Security Reports
+
+- Records security operations.
+- Generates user and admin reports.
+- Allows users to view their reports.
+- Allows admins to view all reports.
+- Exports reports into text files.
+
+7.  Admin Management
+
+- Register new users.
+- View and unblock blocked accounts.
+- Access all security reports.
+- Export combined reports.
+
+---
+
+ System Workflow
+
+       CYBER SENTINEL
+              |
+          Login System
+              |
+       +------+------+
+       |             |
+      ADMIN         USER
+       |             |
+       +------+------+
+              |
+       Security Modules
+              |
+    +---------+---------+
+    |         |         |
+ Password  Phishing    File
+ Checker   Detector   Scanner
+    |         |         |
+    +---------+---------+
+              |
+      Network Threat
+         Detector
+              |
+       Security Reports
+              |
+          Logout
+
+---
+
+ Technologies Used
+
+Technology| Purpose
+C++| Core programming
+OOP| Classes, inheritance, encapsulation, polymorphism
+File Handling| Reports and blocked-user data
+Arrays| Managing users and reports
+Conditional Logic| Security decisions
+String Manipulation| Password and URL analysis
+Console Interface| User interaction
+
+---
+
+ Project Structure
+
+CYBER-SENITAL/
+│
+├── main.cpp
+├── CONSOLE.cpp
+├── REPORT.cpp
+├── usermanager.cpp
+├── scanner
+├── passwordchecker
+├── main menu
+└── README.md
+
+"main.cpp" contains the standalone application, main menu, and core classes. Other files contain separate components.
+
+---
+
+ Installation & Setup
+
+Prerequisites: GCC/MinGW compiler and C++11 or later.
+
+Step 1: Clone Repository
+
+git clone https://github.com/hdiikhan29-beep/CYBER-SENITAL.git
+
+Step 2: Open Project Folder
+
+cd CYBER-SENITAL
+
+Step 3: Compile
+
+g++ -std=c++11 main.cpp -o cyber-sentinel
+
+Step 4: Run on Windows
+
+cyber-sentinel.exe
+
+---
+
+ Default Login Credentials
+
+Username| Password| Role
+admin| Admin123| Admin
+ali| Ali123| User
+sara| Sara123| User
+
+These are demonstration credentials hardcoded in the source code.
+
+---
+
+ File Storage
+
+File| Purpose
+"blocked_users.txt"| Blocked user records
+"admin_all_reports.txt"| Admin reports
+"username_report.txt"| Individual user reports
+
+Files are generated when relevant functions are used.
+
+---
+
+ Current Limitations
+
+- Passwords are hardcoded and stored in plaintext.
+- New accounts are not permanently saved.
+- URL detection uses predefined patterns.
+- File scanning checks extensions, not actual malware.
+- Network analysis uses manual inputs, not live traffic.
+- Threat scoring is rule-based, not machine learning.
+- Blocked IPs reset after restarting.
+- Reports are unencrypted plain-text files.
+- Exporting reports overwrites existing files.
+
+---
+
+ Future Improvements
+
+- AI/ML-based threat detection.
+- Real-time network monitoring.
+- IP reputation integration.
+- Advanced malware scanning.
+- Secure password hashing.
+- Permanent user management.
+- Encrypted security logs.
+- Improved console interface and reporting.
+
+---
+
+ Project Objectives
+
+1. Demonstrate C++ applications in cybersecurity.
+2. Implement OOP concepts.
+3. Develop basic threat detection mechanisms.
+4. Understand authentication and access control.
+5. Apply file handling.
+6. Build a modular cybersecurity application.
+
+---
+
+ Disclaimer
+
+CYBER SENTINEL is an educational project and is not a replacement for professional antivirus or network security systems.
+
+Use security tools only on systems and networks you are authorized to test.
+
+---
+
+Author
+
+CYBER SENTINEL Development Team
+
+GitHub Repository:
+https://github.com/hdiikhan29-beep/CYBER-SENITAL
