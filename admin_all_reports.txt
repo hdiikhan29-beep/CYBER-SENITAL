@@ -1,0 +1,1 @@
+[admin] File extension check: notes.txt
