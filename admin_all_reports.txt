@@ -1,1 +1,2 @@
+[admin] Password Check: Medium Password
 [admin] File extension check: notes.txt
