@@ -1,0 +1,5 @@
+[ali] Password Check: Medium Password
+[ali] URL check completed: login_user
+[ali] File extension check: notes.txt
+[ali] IP blocked by heuristic scanner: 192.168.0.10 (Risk score: 95%)
+[ali] Password Check: Weak Password

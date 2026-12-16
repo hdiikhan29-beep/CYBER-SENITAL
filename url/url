@@ -1,0 +1,5 @@
+http://example.com
+https://www.google.com
+[1:47 am, 15/12/2026] .:
+ g++ main.cpp -o sentinel.exe
+.\sentinel.exe

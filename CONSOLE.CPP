@@ -11,9 +11,9 @@ void clearScreen() {
 
 void pauseAndClear() {
     cout << "\nPress Enter to continue...";
-    clearInputBuffer();
-    cin.get();
-    clearScreen();
+    cin.ignore(10000, '\n'); 
+    cin.get(); // ab naya Enter ka wait karo
+    // clearScreen(); // <-- IS LINE KO HATA DO, yehi scroll ka masla hai
 }
 
 void simulateProcessing(string message, int steps = 4, int delayMs = 450) {
