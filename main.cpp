@@ -20,8 +20,7 @@ void clearInputBuffer() {
 }
 
 void clearScreen() {
-    cout << "\033[2J\033[1;1H";
-    cout.flush();
+    // Screen clearing disabled to prevent automatic scrolling/jumping.
 }
 
 void pauseAndClear() {
@@ -36,7 +35,6 @@ void simulateProcessing(string message, int steps = 4, int delayMs = 450) {
     (void)delayMs;
     cout << message << endl;
 }
-
 // REPORT MANAGER
 
 class ReportManager {
@@ -613,7 +611,9 @@ public:
 
     virtual void scan(ReportManager &report, string currentUser) = 0;
 
-    virtual ~Scanner() {}
+    virtual ~Scanner() {
+        
+    }
 };
 
 // URL SCANNER
@@ -884,6 +884,8 @@ public:
 
         if (!(cin >> payload)) {
 
+
+            
             clearInputBuffer();
 
             cout << "[ERROR] Invalid payload input!\n";
@@ -980,7 +982,7 @@ int main() {
 
         cout << "\n====================================\n";
 
-        cout << "       CYBER SENTINEL SYSTEM        \n";
+        cout << "       CYBER SENITEL SYSTEM        \n";
 
         cout << "====================================\n";
 
@@ -1149,6 +1151,7 @@ int main() {
                         cout << "Invalid choice!\n";
 
                     break;
+            
 
                 case 10:
 
